@@ -11,7 +11,7 @@ const createTasks = async (req, res) => {
     try {
 
         const task = await Task.create(req.body)
-        res.status(201).json({ task })
+        res.status(201).json({ msg: "Task Created Successfully", task })
     }
     catch (err) {
         res.status(500).json({ msg: err })
@@ -25,7 +25,7 @@ const getTasks = async (req, res) => {
             return res.status(404).json({ msg: `no task with this id` })
         }
 
-        res.status(200).json({ task })
+        res.status(200).json({ msg: "Task Fetched Successfully", task })
     } catch (err) {
         res.status(500).json({ msg: err })
     }
@@ -44,7 +44,7 @@ const updateTasks = async (req, res) => {
         if (!task) {
             return res.status(404).json({ msg: `no task with this id` })
         }
-        res.status(200).json({ task })
+        res.status(200).json({ msg: " Task Updated Successfully", task })
     } catch (err) {
         res.status(500).json({ msg: err })
     }
@@ -58,7 +58,7 @@ const deleteTasks = async (req, res) => {
             return res.status(404).json({ msg: `no task with this id` })
         }
 
-        res.status(200).json({ task })
+        res.status(200).json({ msg: " Task Deleted Successfully", task })
     } catch (err) {
         res.status(500).json({ msg: err })
     }
